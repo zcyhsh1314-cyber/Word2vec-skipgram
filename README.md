@@ -5,15 +5,15 @@
 
 本项目基于 **PyTorch** 从零实现经典的 **Word2Vec** 模型，采用 **Skip-Gram + Negative Sampling** 方法训练词向量，使词向量能够表示词语之间的语义关系。
 
-本项目完整实现了 Word2Vec 的训练流程，包括：
+本项目主要实现功能包括：
 
-* 文本预处理
+* 文本预处理与分词
 * 词表构建（Vocabulary）
 * Skip-Gram 训练样本生成
 * Negative Sampling 负采样
 * 神经网络训练（支持 GPU）
 * 训练损失可视化
-* 词向量降维可视化（t-SNE）
+* 词向量 t-SNE 可视化
 * 词向量与模型参数保存
 
 ---
@@ -22,45 +22,43 @@
 
 ### 1️⃣ Skip-Gram 模型
 
-Skip-Gram 模型的目标是：
-**给定中心词，预测其上下文词。**
+Skip-Gram 模型的目标是：给定中心词，预测其上下文词。
 
-概率模型表示为：
+概率模型为：
 
-[
+$$
 P(w_o | w_c) = \frac{\exp(u_o^T v_c)}{\sum_{w \in V} \exp(u_w^T v_c)}
-]
+$$
 
 其中：
 
-* ( v_c )：中心词向量
-* ( u_o )：上下文词向量
-* ( V )：词汇表
+* $v_c$ 为中心词向量
+* $u_o$ 为上下文词向量
+* $V$ 为词汇表
 
 ---
 
 ### 2️⃣ Negative Sampling（负采样）
 
-为了避免 Softmax 计算量过大，引入负采样方法，将多分类问题转化为二分类问题：
+为了降低 Softmax 的计算复杂度，引入 Negative Sampling，将多分类问题转化为二分类问题。
 
 损失函数为：
 
-[
+$$
 L = - \log \sigma(u_o^T v_c) - \sum_{k=1}^{K} \log \sigma(-u_k^T v_c)
-]
+$$
 
 其中：
 
 * 正样本：真实上下文词
 * 负样本：随机采样得到的词
-* (K)：负采样数量
+* $K$ 为负采样数量
 
 ---
 
 ## 📂 数据集
 
-实验使用文本语料（如 text8 数据集或其他文本数据），
-通过滑动窗口生成 Skip-Gram 训练样本 `(center_word, context_word)`。
+实验使用文本语料（如 text8 数据集），通过滑动窗口生成 Skip-Gram 训练样本 `(center_word, context_word)`。
 
 ---
 
@@ -156,8 +154,7 @@ word2vec/
 
 ## 📈 实验总结
 
-本项目从零实现了 Word2Vec 的 Skip-Gram + Negative Sampling 模型，
-实验结果表明：
+本项目从零实现了 Word2Vec 的 Skip-Gram + Negative Sampling 模型，实验结果表明：
 
 1. 训练损失随迭代下降，模型能够收敛
 2. 词向量在降维后呈现明显聚类结构
@@ -168,7 +165,7 @@ word2vec/
 
 ## 📚 参考文献
 
-1. Mikolov, T., et al. Efficient Estimation of Word Representations in Vector Space, 2013.
+1. Mikolov, T., Efficient Estimation of Word Representations in Vector Space, 2013
 2. PyTorch 官方文档
 
 ---
@@ -177,5 +174,3 @@ word2vec/
 
 本项目为 Word2Vec 原理与实现的练习项目，实现了从数据处理到模型训练再到可视化的完整流程。
 
-```
-```
